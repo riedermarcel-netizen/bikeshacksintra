@@ -37,7 +37,7 @@ const week = [
 ];
 
 const included = [
-  "6 nights in Colares or Almoçageme, a few minutes from the trails, in a shared double room",
+  "6 nights close to the trails, in a shared double room",
   "Breakfast every morning",
   "Four dinners together",
   "Five days of guided riding in the Serra de Sintra, with sunset rides to the cliffs",
@@ -263,11 +263,11 @@ export default function RetreatPage() {
               Want a room to yourself? Ask me, it costs a bit extra.
             </Body>
             <div className="border border-ink p-5 mt-2 flex flex-col gap-1.5 max-w-[460px]">
-              <span className="font-display font-semibold text-[20px] uppercase tracking-[0.04em]">Early riders get a fifth dinner</span>
+              <span className="font-display font-semibold text-[20px] uppercase tracking-[0.04em]">The first two riders eat on me</span>
               <span className="text-[15px] leading-[1.6] text-stone">
-                Request your week by 31 January 2027 and your week gets a fifth dinner
-                together. After that it’s four again. Seven places per week, in the
-                order requests come in.
+                The first two riders to request a week get every dinner paid, the two
+                free evenings included. After that it’s the normal four. Seven places
+                per week, in the order requests come in.
               </span>
             </div>
           </div>
