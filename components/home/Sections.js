@@ -52,7 +52,7 @@ export function RetreatTeaser() {
   const facts = [
     ["Duration", `${retreat.nights} nights`],
     ["Group", `Up to ${retreat.maxRiders} riders`],
-    ["Included", "Stay, guiding, breakfast, 3 dinners, transfer"],
+    ["Included", "Stay, guiding, breakfast, 4 dinners, transfer"],
     ["Price", `${retreat.price} per rider`],
   ];
   return (
@@ -69,7 +69,7 @@ export function RetreatTeaser() {
           <H2>Sintra Retreat</H2>
           <Body>
             Six nights in the Sintra-Cascais Natural Park, a small group, and me
-            as your guide. I sort out the beds, breakfast, transfers and three
+            as your guide. I sort out the beds, breakfast, transfers and four
             dinners. You ride and eat. That’s about it.
           </Body>
           <dl className="grid grid-cols-2 gap-px bg-sand-line border border-sand-line">
@@ -82,16 +82,17 @@ export function RetreatTeaser() {
           </dl>
           <div className="flex flex-col gap-2">
             <span className="text-[12px] tracking-[0.14em] uppercase text-earth">
-              2027 season · exact dates on request
+              2027 dates · Sunday to Saturday
             </span>
             <div className="flex flex-wrap gap-2.5">
-              {retreat.months2027.map((m) => (
-                <span
-                  key={m.label}
-                  className={`border border-ink px-4 py-2.5 text-[15px] ${m.tentative ? "border-dashed text-earth" : ""}`}
+              {retreat.dates2027.map((d) => (
+                <a
+                  key={d.id}
+                  href={`/?interest=${encodeURIComponent("Sintra Retreat")}&week=${d.id}#book`}
+                  className="border border-ink px-4 py-2.5 text-[15px] hover:bg-ink hover:text-paper transition-colors"
                 >
-                  {m.label}
-                </span>
+                  {d.short}
+                </a>
               ))}
             </div>
           </div>

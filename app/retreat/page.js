@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Img from "@/components/ui/Img";
 import Reveal from "@/components/Reveal";
 import { Eyebrow, H2, Body, ButtonLink } from "@/components/ui/Type";
@@ -7,7 +8,7 @@ import { retreat, whatsappLink } from "@/lib/config";
 export const metadata = {
   title: "Sintra Mountain Bike Retreat 2027 | Bike Shack Sintra",
   description:
-    "Six nights of mountain biking in Sintra, Portugal: guided forest trails, sunset rides to Cabo da Roca, breakfast, three shared dinners and airport transfer. €2,390 per rider.",
+    "Six nights of mountain biking in Sintra, Portugal: guided forest trails, sunset rides to Cabo da Roca, breakfast, four shared dinners and airport transfer. Six weeks in 2027, Sunday to Saturday. €2,390 per rider.",
 };
 
 const facts = [
@@ -27,17 +28,17 @@ const day = [
 ];
 
 const week = [
-  ["Arrival", "I pick you up at Lisbon airport. Check in, settle in, dinner together."],
+  ["Sunday: arrival", "I pick you up at Lisbon airport. Check in, settle in, dinner together."],
   ["First ride", "Bike set-up for everyone, then an easy loop to get to know the trails and each other."],
   ["Riding days", "Most of the week: the best trails of the Serra, paced to the group, with a sunset ride to the cliffs."],
   ["A day off the bike", "Lisbon, the palaces of Sintra, or the off-roader out to the cliffs. Your legs won’t complain."],
-  ["Departure", "A last breakfast, then back to the airport. Usually a bit quieter than on the way in."],
+  ["Saturday: departure", "A last breakfast, then a driver takes you back to the airport. Usually a bit quieter than on the way in."],
 ];
 
 const included = [
   "Accommodation for 6 nights in a shared double room",
   "Breakfast every day",
-  "Dinner together on three evenings",
+  "Dinner together on four evenings: welcome dinner, pizza from the fire, a night at the campfire and a last one before you fly home",
   "Guided riding every riding day",
   "Bike set-up session on the first day",
   "Airport transfers from and to Lisbon",
@@ -58,6 +59,7 @@ const faq = [
   ["Can I come on an e-bike?", "Yes, e-bikes are welcome on the retreat."],
   ["How fit do I need to be?", "You should be fine riding a few hours on singletrack. Not sure? Ask me, I’ll tell you honestly."],
   ["Can I come alone?", "Of course. By the second dinner, nobody’s alone anymore."],
+  ["How do I book?", "Pick your week and send me a request. I’ll reply myself, answer your questions and hold your place. No payment for now. Payment details follow once booking opens in early 2027."],
 ];
 
 function List({ items }) {
@@ -188,20 +190,36 @@ export default function RetreatPage() {
         </div>
       </section>
 
-      <section className="py-24 md:py-28">
-        <div className="max-w-[1240px] mx-auto px-6 md:px-10 flex flex-wrap gap-10 justify-between">
-          <div className="flex flex-col gap-4 max-w-[420px]">
-            <Eyebrow>2027 season</Eyebrow>
-            <H2>Dates</H2>
-            <Body>Spring and autumn, when Sintra is at its best. Exact dates on request.</Body>
+      <section id="dates" className="py-24 md:py-28">
+        <div className="max-w-[1240px] mx-auto px-6 md:px-10 grid gap-12 md:grid-cols-[0.8fr_1.2fr]">
+          <div className="flex flex-col gap-4">
+            <Eyebrow>Dates &amp; prices 2027</Eyebrow>
+            <H2>Six weeks in 2027</H2>
+            <Body>
+              Spring and autumn, when Sintra is at its best. Sunday to Saturday,
+              seven riders per week, never more.
+            </Body>
+            <Body>
+              <strong className="text-ink">{retreat.price} per rider</strong>, sharing a double room.
+              Want a room to yourself? Ask me, it costs a bit extra.
+            </Body>
           </div>
-          <div className="flex flex-wrap gap-2.5 content-center">
-            {retreat.months2027.map((m) => (
-              <span key={m.label} className={`border border-ink px-5 py-3 text-[16px] ${m.tentative ? "border-dashed text-earth" : ""}`}>
-                {m.label}
-              </span>
+          <ul className="flex flex-col">
+            {retreat.dates2027.map((d) => (
+              <li key={d.id} className="border-t border-sand-line last:border-b py-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                <div className="flex flex-col gap-1">
+                  <span className="text-[18px] md:text-[20px] font-medium">{d.label}</span>
+                  {d.note && <span className="text-[14px] text-earth">{d.note}</span>}
+                </div>
+                <Link
+                  href={`/?interest=${encodeURIComponent("Sintra Retreat")}&week=${d.id}#book`}
+                  className="font-semibold text-[15px] underline underline-offset-4 hover:opacity-70"
+                >
+                  Request this week
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -221,7 +239,7 @@ export default function RetreatPage() {
         <div className="max-w-[820px] mx-auto px-6 md:px-10 flex flex-col gap-6 items-start">
           <Eyebrow light>Request</Eyebrow>
           <H2>Ask about dates</H2>
-          <Body light>Tell me which month suits you and how you ride. I’ll get back to you.</Body>
+          <Body light>Tell me which week suits you and how you ride. No payment for now, I’ll get back to you myself.</Body>
           <div className="flex flex-wrap gap-3.5">
             <ButtonLink href="/#book" variant="light">Request a place</ButtonLink>
             <ButtonLink href={whatsappLink} variant="outline" target="_blank" rel="noopener noreferrer">Write me on WhatsApp</ButtonLink>

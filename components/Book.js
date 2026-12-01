@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { contact, whatsappLink, booking } from "@/lib/config";
+import { contact, whatsappLink, booking, retreat } from "@/lib/config";
 
 const fieldClass =
   "bg-transparent border-0 border-b border-ink/40 focus:border-ink outline-none text-[16px]  py-2 placeholder:text-charcoal/45";
@@ -17,11 +17,16 @@ const labelClass = "text-[10px] tracking-[0.14em] uppercase opacity-55";
 export default function Book() {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [interest, setInterest] = useState("Sintra Retreat");
+  const [week, setWeek] = useState("");
 
   // Offer cards link to /?interest=…#book so the right offer is preselected.
+  // Retreat date links add &week=<id> to preselect the week.
   useEffect(() => {
-    const v = new URLSearchParams(window.location.search).get("interest");
+    const params = new URLSearchParams(window.location.search);
+    const v = params.get("interest");
     if (v && interestOptions.includes(v)) setInterest(v);
+    const w = retreat.dates2027.find((d) => d.id === params.get("week"));
+    if (w) setWeek(w.label + " 2027");
   }, []);
 
   async function handleSubmit(e) {
@@ -114,17 +119,31 @@ export default function Book() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="month" className={labelClass}>
-                    Preferred month
-                  </label>
-                  <select id="month" name="preferred_month" defaultValue="" className={fieldClass}>
-                    <option value="" disabled>Choose a month</option>
-                    {["March 2027", "April 2027", "May 2027", "June 2027", "September 2027", "October 2027", "I'm flexible"].map((m) => (
-                      <option key={m} value={m}>{m}</option>
-                    ))}
-                  </select>
-                </div>
+                {interest === "Sintra Retreat" ? (
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="week" className={labelClass}>
+                      Retreat week
+                    </label>
+                    <select id="week" name="retreat_week" value={week} onChange={(e) => setWeek(e.target.value)} className={fieldClass}>
+                      <option value="" disabled>Choose a week</option>
+                      {[...retreat.dates2027.map((d) => d.label + " 2027"), "I'm flexible"].map((w) => (
+                        <option key={w} value={w}>{w}</option>
+                      ))}
+                    </select>
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="month" className={labelClass}>
+                      Preferred month
+                    </label>
+                    <select id="month" name="preferred_month" defaultValue="" className={fieldClass}>
+                      <option value="" disabled>Choose a month</option>
+                      {["March 2027", "April 2027", "May 2027", "June 2027", "September 2027", "October 2027", "I'm flexible"].map((m) => (
+                        <option key={m} value={m}>{m}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
                 <div className="flex flex-col gap-2">
                   <label htmlFor="riders" className={labelClass}>
                     Number of riders
