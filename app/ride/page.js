@@ -42,7 +42,7 @@ const offers = [
     interest: "Sintra Retreat",
     eyebrow: "Everything included",
     title: "The Retreat",
-    text: "Six nights with a small group. Riding, long breakfasts, dinners in the greenhouse, sunsets on the cliffs.",
+    text: "Six nights with a small group. Riding, long breakfasts, pizza from the fire, sunsets on the cliffs.",
     points: [`Up to ${retreat.maxRiders} riders`, "Accommodation and breakfast", "Four shared dinners", "Airport transfer from Lisbon"],
     price: retreat.price,
     unit: "per rider",

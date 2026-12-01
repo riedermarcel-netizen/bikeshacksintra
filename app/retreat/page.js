@@ -3,12 +3,13 @@ import Link from "next/link";
 import Img from "@/components/ui/Img";
 import Reveal from "@/components/Reveal";
 import { Eyebrow, H2, Body, ButtonLink } from "@/components/ui/Type";
+import Testimonials from "@/components/Testimonials";
 import { retreat, whatsappLink } from "@/lib/config";
 
 export const metadata = {
   title: "Sintra Mountain Bike Retreat 2027 | Bike Shack Sintra",
   description:
-    "Six nights of mountain biking in Sintra, Portugal: guided forest trails, sunset rides to Cabo da Roca, breakfast, four shared dinners and airport transfer. Six weeks in 2027, Sunday to Saturday. €2,390 per rider.",
+    "A week of mountain biking in Sintra, Portugal, and you don’t organise a thing. Six nights, guided forest trails down to the Atlantic, shuttles, breakfast, four dinners together and airport transfer. Six weeks in 2027. €2,390 per rider.",
 };
 
 const facts = [
@@ -24,7 +25,7 @@ const day = [
   ["Late morning", "On the trails", "Forest singletrack in the Serra de Sintra, chosen for the group and the day."],
   ["Midday", "Lunch your way", "A picnic on the trail or a long lunch in a local restaurant. Both take longer than planned."],
   ["Evening", "Sunset ride", "Out to the coast for the last light over the Atlantic."],
-  ["Night", "Dinner", "Fresh pasta in the greenhouse, or out for pizza. Sometimes a fire."],
+  ["Night", "Dinner", "Pizza from the fire, or out somewhere good. Then bed, properly tired."],
 ];
 
 const week = [
@@ -36,30 +37,40 @@ const week = [
 ];
 
 const included = [
-  "Accommodation for 6 nights in a shared double room",
-  "Breakfast every day",
-  "Dinner together on four evenings: welcome dinner, pizza from the fire, a night at the campfire and a last one before you fly home",
-  "Guided riding every riding day",
-  "Bike set-up session on the first day",
-  "Airport transfers from and to Lisbon",
-  "Optional morning yoga",
+  "6 nights in Colares or Almoçageme, a few minutes from the trails, in a shared double room",
+  "Breakfast every morning",
+  "Four dinners together",
+  "Five days of guided riding in the Serra de Sintra, with sunset rides to the cliffs",
+  "Shuttles to the trails, bikes on the trailer",
+  "Airport transfer from and to Lisbon",
+  "Easy yoga in the morning, if you feel like it",
 ];
 
 const notIncluded = [
   "Flights to Lisbon",
-  "Lunches and the other evenings out",
+  "Lunch and the other evenings out",
   "Drinks",
   "Rental bike (available on request)",
   "Travel and health insurance",
   "Single room supplement",
 ];
 
+const worries = [
+  ["Your level", "If you’re happy on singletrack for a few hours, you’ll be fine. The pace follows the group, e-bikes are welcome. Not sure? Ask me. I’ll tell you honestly, even if the answer is “not this one”."],
+  ["The price", "A private guiding week with me costs €2,000 for the guiding alone. On the retreat, €2,390 gets you the guiding plus your bed, breakfast, four dinners, shuttles and transfers."],
+  ["Whether it’s really for you", "Ride with me on the first day. If it’s not your week, tell me that evening and you get your money back. All of it."],
+];
+
 const faq = [
-  ["Do I need my own bike?", "No. Bring yours, or ask me about a rental bike when you request your place."],
-  ["Can I come on an e-bike?", "Yes, e-bikes are welcome on the retreat."],
-  ["How fit do I need to be?", "You should be fine riding a few hours on singletrack. Not sure? Ask me, I’ll tell you honestly."],
-  ["Can I come alone?", "Of course. By the second dinner, nobody’s alone anymore."],
+  ["Will I actually ride better?", "Probably, but that’s not the point of the week. If you want tips, ask. If you just want to ride, ride."],
+  ["Is it worth the money?", "Booking a guide, a place to stay, transfers and dinners yourself costs more time and usually more money. Here it’s one price and one email."],
+  ["Can I just ride Sintra on my own?", "Yes, the trails are public. What you pay for is not spending your holiday on Trailforks, and having someone who knows which trail works on which day."],
+  ["Can I trust you?", "Read what other riders wrote, watch the film, or just call me before you book."],
+  ["What if it rains?", "It can, especially in spring. Sintra’s forest trails drain fast, and I plan around the weather. A wet day becomes the day off the bike."],
+  ["Can I come alone?", "Most people do. By the second dinner, nobody’s alone anymore."],
+  ["Do I need my own bike?", "Bring yours, or ask me about a rental. E-bike batteries usually can’t go on the plane, so if you ride an e-bike, rent one here."],
   ["How do I book?", "Pick your week and send me a request. I’ll reply myself, answer your questions and hold your place. No payment for now. Payment details follow once booking opens in early 2027."],
+  ["What happens with my details?", "Your request goes to me and nobody else. I don’t sell or share anything."],
 ];
 
 function List({ items }) {
@@ -91,15 +102,16 @@ export default function RetreatPage() {
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(17,17,17,0.85) 0%, rgba(17,17,17,0.2) 60%)" }} />
         <div className="relative w-full max-w-[1280px] mx-auto px-6 md:px-10 pt-40 pb-16 md:pb-20">
           <div className="max-w-[760px] flex flex-col gap-6">
-            <Eyebrow light>Bike Shack Sintra · Retreat 2027</Eyebrow>
-            <h1 className="font-display font-medium uppercase leading-[0.95] text-[56px] md:text-[92px]">The Sintra Retreat</h1>
+            <Eyebrow light>The Sintra Retreat · 2027</Eyebrow>
+            <h1 className="font-display font-medium uppercase leading-[0.95] text-[48px] md:text-[80px]">A week outside. You don’t organise a thing.</h1>
             <p className="text-[17px] md:text-[19px] leading-[1.6] text-mist max-w-[580px]">
-              Six nights in Sintra with a small group. Forest trails, sunsets on the
-              cliffs, long breakfasts and dinners in the greenhouse. You ride. I
-              take care of the rest.
+              You land in Lisbon, I pick you up. For the next six nights you ride
+              forest trails down to the Atlantic, eat well, sit by the fire and go
+              to bed tired. The good kind of tired, like after a whole day outside
+              when you were ten.
             </p>
             <div className="flex flex-wrap gap-3.5">
-              <ButtonLink href="/#book" variant="light">Request a place</ButtonLink>
+              <ButtonLink href="#dates" variant="light">See the 2027 dates</ButtonLink>
               <ButtonLink href="#day" variant="outline">What a day looks like</ButtonLink>
             </div>
           </div>
@@ -120,13 +132,18 @@ export default function RetreatPage() {
       <section className="py-24 md:py-28">
         <div className="max-w-[1240px] mx-auto px-6 md:px-10 grid gap-14 md:grid-cols-[1.2fr_0.8fr] items-center">
           <Reveal className="flex flex-col gap-6">
-            <Eyebrow>The idea</Eyebrow>
-            <H2>The trails I ride myself</H2>
+            <Eyebrow>What you get</Eyebrow>
+            <H2>A week where someone else does the thinking</H2>
             <Body>
-              You sleep a few minutes from the trails I ride myself, and I show you
-              the ones I like most. With seven riders at most, we can stop where
-              it’s good and try a tricky bit again. Want tips on technique? Ask me.
-              Just want to ride? Also fine.
+              I plan the rides around the weather and the group, drive you and the
+              bikes to the trails, and know which ones are dry after rain. You just
+              show up at breakfast.
+            </Body>
+            <h3 className="font-display font-semibold text-[26px] uppercase leading-none pt-4">People who ride like you</h3>
+            <Body>
+              Seven riders at most. By the second dinner nobody’s a stranger. And
+              most riders go home riding a bit better than they came, without anyone
+              calling it a lesson.
             </Body>
           </Reveal>
           <Img src="/images/v2/host.jpg" alt="Marcel smiling in the hills above Sintra at golden hour" ratio="4 / 5" position="35% center" className="max-w-[460px]" />
@@ -190,6 +207,48 @@ export default function RetreatPage() {
         </div>
       </section>
 
+      <section className="py-24 md:py-28">
+        <div className="max-w-[1240px] mx-auto px-6 md:px-10 flex flex-col gap-12">
+          <div className="flex flex-col gap-4">
+            <Eyebrow>Before you ask</Eyebrow>
+            <H2>Things you don’t need to worry about</H2>
+          </div>
+          <div className="grid gap-10 md:grid-cols-3">
+            {worries.map(([h, d]) => (
+              <div key={h} className="border-t border-ink pt-5 flex flex-col gap-2.5">
+                <span className="font-display font-semibold text-[22px] tracking-[0.06em] uppercase">{h}</span>
+                <span className="text-[16px] leading-[1.65] text-stone">{d}</span>
+              </div>
+            ))}
+          </div>
+          <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] border-t border-sand-line pt-10">
+            <div className="flex flex-col gap-3">
+              <span className="font-display font-semibold text-[22px] tracking-[0.06em] uppercase">Who’s behind it</span>
+              <span className="text-[16px] leading-[1.65] text-stone">
+                Me, Marcel. Racing since I was six, guiding in the Alps with Ride
+                Alpine Trails, at home on the Sintra trails.{" "}
+                <Link href="/about" className="underline underline-offset-4">My story</Link>
+              </span>
+            </div>
+            <figure className="flex flex-col gap-4">
+              <blockquote className="text-[18px] leading-[1.6]">
+                “Marcel started riding at four and built a level of riding skill in
+                racing that’s beyond any doubt. What really sets him apart is how
+                attentive and caring he is with people. He grew up in nature and
+                loves sharing that with you.”
+              </blockquote>
+              <figcaption className="text-[14px] text-earth">
+                Eric · Ride Alpine Trails
+                <span className="block text-[12px] opacity-70 pt-1">Translated from German</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div className="pt-6">
+            <Testimonials heading="What riders say" />
+          </div>
+        </div>
+      </section>
+
       <section id="dates" className="py-24 md:py-28">
         <div className="max-w-[1240px] mx-auto px-6 md:px-10 grid gap-12 md:grid-cols-[0.8fr_1.2fr]">
           <div className="flex flex-col gap-4">
@@ -203,6 +262,14 @@ export default function RetreatPage() {
               <strong className="text-ink">{retreat.price} per rider</strong>, sharing a double room.
               Want a room to yourself? Ask me, it costs a bit extra.
             </Body>
+            <div className="border border-ink p-5 mt-2 flex flex-col gap-1.5 max-w-[460px]">
+              <span className="font-display font-semibold text-[20px] uppercase tracking-[0.04em]">Early riders get a fifth dinner</span>
+              <span className="text-[15px] leading-[1.6] text-stone">
+                Request your week by 31 January 2027 and your week gets a fifth dinner
+                together. After that it’s four again. Seven places per week, in the
+                order requests come in.
+              </span>
+            </div>
           </div>
           <ul className="flex flex-col">
             {retreat.dates2027.map((d) => (
@@ -238,10 +305,10 @@ export default function RetreatPage() {
       <section className="bg-ink text-paper py-24 md:py-28">
         <div className="max-w-[820px] mx-auto px-6 md:px-10 flex flex-col gap-6 items-start">
           <Eyebrow light>Request</Eyebrow>
-          <H2>Ask about dates</H2>
-          <Body light>Tell me which week suits you and how you ride. No payment for now, I’ll get back to you myself.</Body>
+          <H2>What are you waiting for?</H2>
+          <Body light>Pick a week and send me a request. No payment for now. I’ll write back myself and hold your place.</Body>
           <div className="flex flex-wrap gap-3.5">
-            <ButtonLink href="/#book" variant="light">Request a place</ButtonLink>
+            <ButtonLink href="/?interest=Sintra%20Retreat#book" variant="light">Request my week</ButtonLink>
             <ButtonLink href={whatsappLink} variant="outline" target="_blank" rel="noopener noreferrer">Write me on WhatsApp</ButtonLink>
           </div>
         </div>
