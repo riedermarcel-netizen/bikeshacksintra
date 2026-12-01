@@ -121,12 +121,12 @@ export default function RetreatPage() {
         <div className="max-w-[1240px] mx-auto px-6 md:px-10 grid gap-14 md:grid-cols-[1.2fr_0.8fr] items-center">
           <Reveal className="flex flex-col gap-6">
             <Eyebrow>The idea</Eyebrow>
-            <H2>Small group, local trails</H2>
+            <H2>The trails I ride myself</H2>
             <Body>
-              You stay close to the trails and ride the Serra de Sintra with me.
-              Groups are small, so the pace follows the riders and not the other way
-              round. You’ll probably pick up a few things about technique along the
-              way. There’s no test at the end.
+              You sleep a few minutes from the trails I ride myself, and I show you
+              the ones I like most. With seven riders at most, we can stop where
+              it’s good and try a tricky bit again. Want tips on technique? Ask me.
+              Just want to ride? Also fine.
             </Body>
           </Reveal>
           <Img src="/images/v2/host.jpg" alt="Marcel smiling in the hills above Sintra at golden hour" ratio="4 / 5" position="35% center" className="max-w-[460px]" />
